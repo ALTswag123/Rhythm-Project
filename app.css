@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Jersey+25&display=swap');
+
+body {
+    background-color: #353535;
+}
+
+.gen-body {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
+
+a {
+    text-decoration-line: none;
+    color: white;
+    font-family: "Jersey 25", sans-serif;
+}
+
+.gen-main {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+
+h1 {
+    font-size: 208px;
+    color: white;
+    font-family: "Jersey 25", sans-serif;
+}
+
+.gen-main .button {
+    display: flex;
+    width: 508px;
+    height: 112px;
+    background-color: transparent;
+    color: white;
+    font-size: 96px;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    border-width: 0;
+    border-radius: 16px;
+}
+
+.button:hover {
+    background-color: white;
+    color: #FF95FB;
+}
