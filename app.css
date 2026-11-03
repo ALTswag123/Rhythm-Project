@@ -45,7 +45,48 @@ h1 {
     border-radius: 16px;
 }
 
-.button:hover {
+.back-button {
+    display: flex;
+    width: 508px;
+    height: 112px;
+    background-color: transparent;
+    color: white;
+    font-size: 96px;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    border-width: 0;
+    border-radius: 16px;
+}
+
+.back-button-select {
+    display: flex;
+    width: 341px;
+    height: 96px;
+    background-color: transparent;
+    color: white;
+    font-size: 96px;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    border-width: 0;
+    border-radius: 16px;
+}
+
+.button:hover, .back-button:hover, .back-button-select:hover {
     background-color: white;
     color: #FF95FB;
+}
+
+#select-body {
+    display: grid;
+    justify-content: center;
+    align-items: center;
+}
+
+#select-main {
+    display: grid;
+    background-color: #4D4D4D;
+    width: 1004px;
+    height: 708px;
 }
