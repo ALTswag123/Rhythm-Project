@@ -2,6 +2,7 @@
 
 body {
     background-color: #353535;
+    margin: 0;
 }
 
 .gen-body {
@@ -89,4 +90,87 @@ h1 {
     background-color: #4D4D4D;
     width: 1004px;
     height: 708px;
+    grid-template-columns: 1fr 2fr;
+    grid-template-rows: 1fr min-content;
+}
+
+#level-choice {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    gap: 18px;
+    width: 341px;
+}
+
+.level-button {
+    display: flex;
+    height: 106.15px;
+    width: 307px;
+    width: auto;
+    text-align: center;
+    background-color: transparent;
+    border-width: 1px;
+    border-color: white;
+    border-style: solid;
+    align-items: center;
+    justify-content: center;
+}
+
+.level-button h3 {
+    font-family: "Jersey 25", sans-serif;
+    font-size: 64px;
+    color: white;
+    font-weight: normal;
+}
+
+.level-button:hover {
+    background-color: white;
+    h3 {
+        color: #FF95FB;
+    }
+}
+
+.thumbnail-img {
+    width: 663.44px;
+    height: 629px;
+}
+
+#level-thumbnail {
+    grid-row: 1;
+    grid-column: 2;
+}
+
+#play-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+    grid-row: 2;
+    grid-column: 2;
+    background-color: white;
+}
+
+#play-button {
+    color: black;
+    font-size: 64px;
+}
+
+#level-body {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+#level-main {
+    display: flex;
+    justify-content: center;
+    grid-column: 2;
+    grid-row: 0;
+}
+
+.game-box {
+    background-color: white;
+    width: 1168px;
+    height: 1000px;
+    border-width: 2px;
+    align-self: flex-end;
 }
