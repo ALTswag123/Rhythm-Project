@@ -123,12 +123,12 @@ h1 {
     font-weight: normal;
 }
 
-.level-button:hover {
+/* .level-button:hover {
     background-color: white;
     h3 {
         color: #FF95FB;
     }
-}
+} */
 
 .thumbnail-img {
     width: 663.44px;
@@ -155,6 +155,35 @@ h1 {
     font-size: 64px;
 }
 
+#level-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+}
+
+.pause-button {
+    grid-column: 1;
+    grid-row: 1;
+    max-height: 56px;
+}
+
+.score {
+    grid-column: 3;
+    grid-row: 1;
+    margin-right: 8px;
+    margin-top: 0;
+    font-family: "Jersey 25", sans-serif;
+    color: white;
+    font-size: 48px;
+}
+
+.back-button-level {
+    grid-column: 1;
+    grid-row: 3;
+    font-size: 56px;
+    margin-left: 8px;
+}
+
 #level-body {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -168,9 +197,41 @@ h1 {
 }
 
 .game-box {
-    background-color: white;
+    display: grid;
+    background-color: transparent;
     width: 1168px;
-    height: 1000px;
-    border-width: 2px;
-    align-self: flex-end;
+    height: 100vh;
+    border: 2px solid white;
+    align-self: center;
+    grid-template-rows: 1fr 232px;
+}
+
+.judgement-zone {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 32px 1fr;
+}
+
+.hit-bar {
+    background-color: transparent;
+    border: 2px solid white;
+    grid-column: 1 / 5;
+    width: 100%;
+}
+
+.lane {
+    background-color: transparent;
+    border: 2px solid white;
+}
+
+.block {
+    background-color: rgb(255, 248, 145);
+    width: 272px;
+    height: 32px;
+}
+
+.blocks {
+    display: flex;
+    justify-content: space-evenly;
+    grid-row: 1;
 }

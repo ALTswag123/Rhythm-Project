@@ -7,20 +7,28 @@
     <link rel="stylesheet" href="app.css">
 </head>
 <body id="level-body">
-    <header>
+    <header id="level-header">
         <button class="pause-button">
             <img class="pause-img" src="" alt="Pause Icon">
         </button>
         <h3 class="score">00000</h3>
-        <a href="index.html" class="back-button-level">Back</a>
+        <a href="level-select.html" class="back-button-level">Back</a>
     </header>
 
     <main id="level-main">
         <section class="game-box">
-            <section class="blocks"></section>
+            <section class="blocks">
+                <section class="block" id="block-l1"></section>
+                <section class="block" id="block-l2"></section>
+                <section class="block" id="block-l3"></section>
+                <section class="block" id="block-l4"></section>
+            </section>
             <section class="judgement-zone">
                 <section class="hit-bar"></section>
-                <section class="lanes"></section>
+                <section class="lane" id="lane-1"></section>
+                <section class="lane" id="lane-2"></section>
+                <section class="lane" id="lane-3"></section>
+                <section class="lane" id="lane-4"></section>
             </section>
         </section>
     </main>
