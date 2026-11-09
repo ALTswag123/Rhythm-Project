@@ -123,12 +123,19 @@ h1 {
     font-weight: normal;
 }
 
-/* .level-button:hover {
+.level-button.active {
+    background-color: white;
+    h3 {
+        color: #279EFF;
+    }
+}
+
+.level-button:not(.active):hover {
     background-color: white;
     h3 {
         color: #FF95FB;
     }
-} */
+}
 
 .thumbnail-img {
     width: 663.44px;
