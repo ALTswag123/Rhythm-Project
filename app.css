@@ -138,6 +138,13 @@ h1 {
 }
 
 .thumbnail-img {
+    display: none;
+    width: 663.44px;
+    height: 629px;
+}
+
+.thumbnail-img.active {
+    display: block;
     width: 663.44px;
     height: 629px;
 }
