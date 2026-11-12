@@ -249,3 +249,14 @@ h1 {
     justify-content: space-evenly;
     grid-row: 1;
 }
+
+canvas {
+    border: 2px solid white;
+    margin-top: 0.5rem;
+}
+
+#gt-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
