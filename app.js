@@ -9,21 +9,69 @@ function levelBClick(id) {
     }
 }
 
-function drawJudgeLine() {
-    const canvas = document.getElementById("main-canvas");
-    const ctx = canvas.getContext("2d");
+var block;
+var score = 0;
+var visibleScore;
 
-    ctx.fillStyle = "rgb(255, 255, 255)";
-    ctx.fillRect(0, 800, 1170, 32);
+function gameStart() {
+    block = new component(272, 32, "white", 9, 0);
+    visibleScore = new scoreDisplay(1000, 56, "white");
+    gameArea.start();
 }
 
-// function drawBlocks() {
-//     const canvas = document.getElementById("main-canvas");
-//     const ctx = canvas.getContext("2d");
+var gameArea = {
+    canvas : document.getElementById("main-canvas"),
+    start : function(){
+        this.canvas.width = 1168;
+        this.canvas.height = 1000;
+        this.context = this.canvas.getContext("2d");
+        document.body.insertBefore(this.canvas, document.body.childNodes[0]);
+        this.interval = setInterval(updateGameArea, 2);
+    },
+    clear : function() {
+        this.context.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    }
+}
 
-//     ctx.fillStyle = "rbg(255, 255, 200)";
-//     ctx.fillRect(100, 100, 100, 100);
-// }
+function component(width, height, color, x, y) {
+    this.width = width;
+    this.height = height;
+    this.x = x;
+    this.y = y;
+    this.update = function(){
+        ctx = gameArea.context;
+        ctx.fillStyle = color;
+        ctx.fillRect(this.x, this.y, this.width, this.height);
+        if (block.y >= 1000){
+            block.y = -34;
+        }
+    }
+}
 
-drawJudgeLine();
-//drawBlocks();
+function scoreDisplay(x, y, color) {
+    this.x = x;
+    this.y = y;
+    this.color = color;
+    this.update = function(){
+        ctx = gameArea.context;
+        ctx.font = "50px Arial";
+        ctx.strokeStyle = color;
+        ctx.strokeText(score, this.x, this.y);
+    }
+}
+
+document.addEventListener("keypress", (e = Event) => {
+    const keyName = e.key;
+    if (keyName == 'd') {
+        score += 25;
+    }
+})
+
+function updateGameArea() {
+    gameArea.clear();
+    block.y += 1;
+    block.update();
+    visibleScore.update();
+}
+
+gameStart();
