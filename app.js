@@ -14,7 +14,7 @@ var score = 0;
 var visibleScore;
 
 function gameStart() {
-    block = new component(272, 32, "white", 9, 0);
+    // block = new component(272, 32, "white", 9, 0);
     visibleScore = new scoreDisplay(1000, 56, "white");
     gameArea.start();
 }
@@ -47,6 +47,10 @@ function component(width, height, color, x, y) {
         }
     }
 }
+
+// function createBlock(lane) {
+//     block = document.createElement(component());
+// }
 
 function scoreDisplay(x, y, color) {
     this.x = x;
