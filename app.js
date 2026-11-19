@@ -9,12 +9,18 @@ function levelBClick(id) {
     }
 }
 
-var block;
-var score = 0;
-var visibleScore;
+const laneCount = 4;
+const keyCodes = ["d", "f", "j", "k"];
+const bW = 272;
+const bH = 32;
+const fallSpeed = 3; //time it takes(ms) for block to fall one pixel
+
+let blocks = [];
+let score = 0;
+let visibleScore;
 
 function gameStart() {
-    // block = new component(272, 32, "white", 9, 0);
+    block = new component(272, 32, "white", 9, 0);
     visibleScore = new scoreDisplay(1000, 56, "white");
     gameArea.start();
 }
@@ -26,20 +32,21 @@ var gameArea = {
         this.canvas.height = 1000;
         this.context = this.canvas.getContext("2d");
         document.body.insertBefore(this.canvas, document.body.childNodes[0]);
-        this.interval = setInterval(updateGameArea, 2);
+        this.interval = setInterval(updateGameArea, fallSpeed);
     },
     clear : function() {
         this.context.clearRect(0, 0, this.canvas.width, this.canvas.height);
     }
 }
 
-function component(width, height, color, x, y) {
-    this.width = width;
-    this.height = height;
-    this.x = x;
-    this.y = y;
+function component(lane) {
+    this.lane = lane;
+    this.width = bW;
+    this.height = bH;
+    this.x = lane * (gameArea.canvas.width / laneCount) + (gameArea.canvas.width / laneCount - this.width) / 2;
+    this.y = -this.height;
     this.update = function(){
-        ctx = gameArea.context;
+        const ctx = gameArea.context;
         ctx.fillStyle = color;
         ctx.fillRect(this.x, this.y, this.width, this.height);
         if (block.y >= 1000){
@@ -48,9 +55,9 @@ function component(width, height, color, x, y) {
     }
 }
 
-// function createBlock(lane) {
-//     block = document.createElement(component());
-// }
+function createBlock() {
+    const newThing = new component(Math.random(Math.floor * 4) + 1);
+}
 
 function scoreDisplay(x, y, color) {
     this.x = x;
