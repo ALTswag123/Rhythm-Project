@@ -56,7 +56,7 @@ function component(lane) {
 }
 
 function createBlock() {
-    const newThing = new component(Math.random(Math.floor * 4) + 1);
+    const newThing = new component(Math.floor(Math.random * 4) + 1);
 }
 
 function scoreDisplay(x, y, color) {
