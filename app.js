@@ -9,12 +9,27 @@ function levelBClick(id) {
     }
 }
 
+//main blocks
 var block;
+var block2;
+var block3;
+var block4;
+
 var score = 0;
 var visibleScore;
 
+// var blockContainer = [
+//     block,
+//     block2,
+//     block3,
+//     block4
+// ];
+
 function gameStart() {
     block = new component(272, 32, "white", 9, 0);
+    block2 = new component(272, 32, "white", 302, 0);
+    block3 = new component(272, 32, "white", 594, 0);
+    block4 = new component(272, 32, "white", 886, 0);
     visibleScore = new scoreDisplay(1000, 56, "white");
     gameArea.start();
 }
@@ -38,14 +53,24 @@ function component(width, height, color, x, y) {
     this.height = height;
     this.x = x;
     this.y = y;
+    this.fallSpeed;
     this.update = function(){
         ctx = gameArea.context;
         ctx.fillStyle = color;
         ctx.fillRect(this.x, this.y, this.width, this.height);
-        if (block.y >= 1000){
-            block.y = -34;
+        this.y += this.fallSpeed;
+        if (this.y >= 1000){
+            this.y = -34;
         }
     }
+}
+
+function drawJudgeLine() {
+
+}
+
+function toTopSet() {
+    return Math.floor(Math.random());
 }
 
 function scoreDisplay(x, y, color) {
@@ -69,8 +94,14 @@ document.addEventListener("keypress", (e = Event) => {
 
 function updateGameArea() {
     gameArea.clear();
-    block.y += 1;
+    // block.y += 1;
+    // block2.y += 1;
+    // block3.y += 1;
+    // block4.y += 1;
     block.update();
+    block2.update();
+    block3.update();
+    block4.update();
     visibleScore.update();
 }
 
