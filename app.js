@@ -70,7 +70,7 @@ function drawJudgeLine() {
 }
 
 function toTopSet() {
-    return Math.floor(Math.random());
+    return Math.floor(Math.random() * 3);
 }
 
 function scoreDisplay(x, y, color) {
