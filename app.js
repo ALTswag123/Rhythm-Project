@@ -14,6 +14,7 @@ var block;
 var block2;
 var block3;
 var block4;
+var jLine;
 
 var score = 0;
 var visibleScore;
@@ -53,7 +54,7 @@ function component(width, height, color, x, y) {
     this.height = height;
     this.x = x;
     this.y = y;
-    this.fallSpeed;
+    this.fallSpeed = toTopSet();
     this.update = function(){
         ctx = gameArea.context;
         ctx.fillStyle = color;
@@ -61,16 +62,39 @@ function component(width, height, color, x, y) {
         this.y += this.fallSpeed;
         if (this.y >= 1000){
             this.y = -34;
+            this.fallSpeed = toTopSet();
         }
     }
 }
 
-function drawJudgeLine() {
+function drawJudgeLine(color) {
+    ctx = gameArea.context;
+    ctx.fillRect(0, 792, 1168, 32);
+    ctx.fillStyle = color;
+}
 
+function hitCheck(y) {
+    this.y = y;
+    this.inArea;
+    if (this.y >= 760&&this.y <= 824){
+        this.inArea = true;
+    } else {
+        this.inArea = false;
+    }
+    return this.inArea;
+}
+
+function setBack() {
+    this.distance = Math.floor(Math.random() * 2000) * -1;
+    return this.distance;
 }
 
 function toTopSet() {
-    return Math.floor(Math.random() * 3);
+    this.outcome = Math.floor(Math.random() * 3);
+    if(this.outcome == 0){
+        this.outcome += 1;
+    }
+    return this.outcome;
 }
 
 function scoreDisplay(x, y, color) {
@@ -85,24 +109,50 @@ function scoreDisplay(x, y, color) {
     }
 }
 
+function debugDisplay(x, y, color) {
+    this.x = x;
+    this.y = y;
+    this.color = color;
+    this.update = function(){
+        ctx = gameArea.context;
+        ctx.font = "50px Arial";
+        ctx.strokeStyle = color;
+        ctx.strokeText(setBack(), this.x, this.y);
+    }
+}
+
 document.addEventListener("keypress", (e = Event) => {
     const keyName = e.key;
-    if (keyName == 'd') {
+    if (keyName == 'd' && hitCheck(block.y)) {
         score += 25;
+        block.y = setBack();
+        block.fallSpeed = toTopSet();
+    }
+    if (keyName == 'f' && hitCheck(block2.y)) {
+        score += 25;
+        block2.y = setBack();
+        block2.fallSpeed = toTopSet();
+    }
+    if (keyName == 'j' && hitCheck(block3.y)) {
+        score += 25;
+        block3.y = setBack();
+        block3.fallSpeed = toTopSet();
+    }
+    if (keyName == 'k' && hitCheck(block4.y)) {
+        score += 25;
+        block4.y = setBack();
+        block4.fallSpeed = toTopSet();
     }
 })
 
 function updateGameArea() {
     gameArea.clear();
-    // block.y += 1;
-    // block2.y += 1;
-    // block3.y += 1;
-    // block4.y += 1;
     block.update();
     block2.update();
     block3.update();
     block4.update();
     visibleScore.update();
+    jLine = new drawJudgeLine("red");
 }
 
 gameStart();
