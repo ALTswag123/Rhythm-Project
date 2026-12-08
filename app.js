@@ -9,6 +9,31 @@ function levelBClick(id) {
     }
 }
 
+var diffLvl = 4;
+
+function diffClick() {
+    const button = document.getElementById('diffText');
+    if (button) {
+        diffLvl--;
+
+        if (diffLvl < 1) {
+            diffLvl = 4;
+        }
+        if(diffLvl == 4){
+            button.innerHTML = "Difficulty: Easy";
+        } 
+        else if(diffLvl == 3){
+            button.innerHTML = "Difficulty: Medium";
+        }
+        else if(diffLvl == 2){
+            button.innerHTML = "Difficulty: Hard";
+        }
+        else if(diffLvl == 1){
+            button.innerHTML = "Difficulty: Bananas";
+        }
+    }
+}
+
 //main blocks
 var block;
 var block2;
@@ -18,6 +43,7 @@ var jLine;
 
 var score = 0;
 var miss = 0;
+var diffInc = diffLvl*200;
 var visibleScore;
 var visibleMiss;
 
@@ -35,6 +61,7 @@ function gameStart() {
     block4 = new component(272, 32, "white", 886, 0);
     visibleScore = new scoreDisplay(1000, 56, "white");
     // visibleMiss = new missDisplay(1000, 106, "white");
+    jLine = new drawJudgeLine("red");
     gameArea.start();
 }
 
@@ -71,9 +98,12 @@ function component(width, height, color, x, y) {
 }
 
 function drawJudgeLine(color) {
-    ctx = gameArea.context;
-    ctx.fillRect(0, 792, 1168, 32);
-    ctx.fillStyle = color;
+    this.color = color;
+    this.update = function(){
+        ctx = gameArea.context;
+        ctx.fillRect(0, 792, 1168, 32);
+        ctx.fillStyle = color;
+    }
 }
 
 function hitCheck(y) {
@@ -105,13 +135,14 @@ function setBack() {
 
 function toTopSet() {
     this.outcome = Math.floor(Math.random() * 3);
+    this.difficulty = Math.floor(score/diffInc);
+
     if(this.outcome == 0){
         this.outcome += 1;
     }
-    if(score >= 1000 && this.outcome > 2){
-        this.outcome++;
-    }
-    return this.outcome;
+    
+    this.final = this.outcome + this.difficulty;
+    return this.final;
 }
 
 function scoreDisplay(x, y, color) {
@@ -199,7 +230,7 @@ function updateGameArea() {
     block4.update();
     visibleScore.update();
     // visibleMiss.update();
-    jLine = new drawJudgeLine("red");
+    jLine.update();
 }
 
 gameStart();
