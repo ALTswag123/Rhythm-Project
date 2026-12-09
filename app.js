@@ -10,6 +10,7 @@ function levelBClick(id) {
 }
 
 var diffLvl = 4;
+var diffInc;
 
 function diffClick() {
     const button = document.getElementById('diffText');
@@ -31,6 +32,8 @@ function diffClick() {
         else if(diffLvl == 1){
             button.innerHTML = "Difficulty: Bananas";
         }
+
+        diffInc = diffLvl*200;
     }
 }
 
@@ -43,9 +46,9 @@ var jLine;
 
 var score = 0;
 var miss = 0;
-var diffInc = diffLvl*200;
 var visibleScore;
 var visibleMiss;
+var visibleDebug;
 
 // var blockContainer = [
 //     block,
@@ -61,6 +64,7 @@ function gameStart() {
     block4 = new component(272, 32, "white", 886, 0);
     visibleScore = new scoreDisplay(1000, 56, "white");
     // visibleMiss = new missDisplay(1000, 106, "white");
+    visibleDebug = new debugDisplay(1000, 106, "green");
     jLine = new drawJudgeLine("red");
     gameArea.start();
 }
@@ -102,7 +106,7 @@ function drawJudgeLine(color) {
     this.update = function(){
         ctx = gameArea.context;
         ctx.fillRect(0, 792, 1168, 32);
-        ctx.fillStyle = color;
+        ctx.fillStyle = this.color;
     }
 }
 
@@ -177,7 +181,7 @@ function debugDisplay(x, y, color) {
         ctx = gameArea.context;
         ctx.font = "50px Arial";
         ctx.strokeStyle = color;
-        ctx.strokeText(setBack(), this.x, this.y);
+        ctx.strokeText(toTopSet(), this.x, this.y);
     }
 }
 
@@ -230,6 +234,7 @@ function updateGameArea() {
     block4.update();
     visibleScore.update();
     // visibleMiss.update();
+    visibleDebug.update();
     jLine.update();
 }
 
