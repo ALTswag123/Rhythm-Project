@@ -9,8 +9,9 @@ function levelBClick(id) {
     }
 }
 
-var diffLvl = 4;
-var diffInc;
+// sessionStorage.setItem("diffSave", 4);
+// let raw_diffLvl = sessionStorage.getItem("diffSave");
+let diffLvl = 4;
 
 function diffClick() {
     const button = document.getElementById('diffText');
@@ -32,23 +33,28 @@ function diffClick() {
         else if(diffLvl == 1){
             button.innerHTML = "Difficulty: Bananas";
         }
+        else {
+            button.innerHTML = "Error";
+        }
 
-        diffInc = diffLvl*200;
+        sessionStorage.setItem("diffSave", diffLvl);
     }
 }
 
-//main blocks
-var block;
-var block2;
-var block3;
-var block4;
-var jLine;
+let finalDiffLvl = parseInt(sessionStorage.getItem("diffSave"));
 
-var score = 0;
-var miss = 0;
-var visibleScore;
-var visibleMiss;
-var visibleDebug;
+//main blocks
+let block;
+let block2;
+let block3;
+let block4;
+let jLine;
+let diffInc = finalDiffLvl*200;
+let score = 0;
+let miss = 0;
+let visibleScore;
+let visibleMiss;
+let visibleDebug;
 
 // var blockContainer = [
 //     block,
@@ -64,12 +70,12 @@ function gameStart() {
     block4 = new component(272, 32, "white", 886, 0);
     visibleScore = new scoreDisplay(1000, 56, "white");
     // visibleMiss = new missDisplay(1000, 106, "white");
-    visibleDebug = new debugDisplay(1000, 106, "green");
+    visibleDebug = new debugDisplay(1000, 106, "green", diffInc);
     jLine = new drawJudgeLine("red");
     gameArea.start();
 }
 
-var gameArea = {
+let gameArea = {
     canvas : document.getElementById("main-canvas"),
     start : function(){
         this.canvas.width = 1168;
@@ -149,6 +155,16 @@ function toTopSet() {
     return this.final;
 }
 
+let timer = {
+    start : function(){
+        this.time = 0;
+        this.period = setInterval(this.time++, 1000);
+    },
+    getTime : function(){
+        
+    }
+}
+
 function scoreDisplay(x, y, color) {
     this.x = x;
     this.y = y;
@@ -173,15 +189,16 @@ function scoreDisplay(x, y, color) {
 //     }
 // }
 
-function debugDisplay(x, y, color) {
+function debugDisplay(x, y, color, debug) {
     this.x = x;
     this.y = y;
     this.color = color;
+    this.debug = debug;
     this.update = function(){
         ctx = gameArea.context;
         ctx.font = "50px Arial";
         ctx.strokeStyle = color;
-        ctx.strokeText(toTopSet(), this.x, this.y);
+        ctx.strokeText(debug, this.x, this.y);
     }
 }
 
