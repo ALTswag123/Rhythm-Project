@@ -48,6 +48,7 @@ let block;
 let block2;
 let block3;
 let block4;
+
 let jLine;
 let diffInc = finalDiffLvl*200;
 let score = 0;
@@ -55,6 +56,7 @@ let miss = 0;
 let visibleScore;
 let visibleMiss;
 let visibleDebug;
+let time = 0;
 
 // var blockContainer = [
 //     block,
@@ -64,14 +66,15 @@ let visibleDebug;
 // ];
 
 function gameStart() {
+    jLine = new drawJudgeLine("yellow");
     block = new component(272, 32, "white", 9, 0);
     block2 = new component(272, 32, "white", 302, 0);
     block3 = new component(272, 32, "white", 594, 0);
     block4 = new component(272, 32, "white", 886, 0);
+    //clock = new timer();
     visibleScore = new scoreDisplay(1000, 56, "white");
     // visibleMiss = new missDisplay(1000, 106, "white");
     visibleDebug = new debugDisplay(1000, 106, "green", diffInc);
-    jLine = new drawJudgeLine("red");
     gameArea.start();
 }
 
@@ -111,20 +114,24 @@ function drawJudgeLine(color) {
     this.color = color;
     this.update = function(){
         ctx = gameArea.context;
-        ctx.fillRect(0, 792, 1168, 32);
         ctx.fillStyle = this.color;
+        ctx.fillRect(0, 792, 1168, 32);
     }
 }
 
 function hitCheck(y) {
     this.y = y;
-    this.inArea;
+    this.accuracy;
     if (this.y >= 760&&this.y <= 824){
-        this.inArea = true;
+        this.accuracy = 25;
+    } else if(this.y >= 750&&this.y <= 834) {
+        this.accuracy = 20;
+    } else if(this.y >= 728&&this.y <= 856){
+        this.accuracy = 13
     } else {
-        this.inArea = false;
+        this.accuracy = 0;
     }
-    return this.inArea;
+    return this.accuracy;
 }
 
 function missCheck(y) {
@@ -155,16 +162,6 @@ function toTopSet() {
     return this.final;
 }
 
-let timer = {
-    start : function(){
-        this.time = 0;
-        this.period = setInterval(this.time++, 1000);
-    },
-    getTime : function(){
-        
-    }
-}
-
 function scoreDisplay(x, y, color) {
     this.x = x;
     this.y = y;
@@ -176,6 +173,19 @@ function scoreDisplay(x, y, color) {
         ctx.strokeText(score, this.x, this.y);
     }
 }
+
+// function timer() {
+//     this.tick = 0;
+//     this.seconds = 0;
+//     this.update = function(){
+//         if(this.tick == 500){
+//             this.seconds++;
+//             this.tick = 0;
+//         }
+//         time += this.seconds;
+//         this.tick++;
+//     }
+// }
 
 // function missDisplay(x, y, color) {
 //     this.x = x;
@@ -204,23 +214,23 @@ function debugDisplay(x, y, color, debug) {
 
 document.addEventListener("keypress", (e = Event) => {
     const keyName = e.key;
-    if (keyName == 'd' && hitCheck(block.y)) {
-        score += 25;
+    if (keyName == 'd') {
+        score += hitCheck(block.y);
         block.y = setBack();
         block.fallSpeed = toTopSet();
     }
-    if (keyName == 'f' && hitCheck(block2.y)) {
-        score += 25;
+    if (keyName == 'f') {
+        score += hitCheck(block2.y);
         block2.y = setBack();
         block2.fallSpeed = toTopSet();
     }
-    if (keyName == 'j' && hitCheck(block3.y)) {
-        score += 25;
+    if (keyName == 'j') {
+        score += hitCheck(block3.y);
         block3.y = setBack();
         block3.fallSpeed = toTopSet();
     }
-    if (keyName == 'k' && hitCheck(block4.y)) {
-        score += 25;
+    if (keyName == 'k') {
+        score += hitCheck(block4.y);
         block4.y = setBack();
         block4.fallSpeed = toTopSet();
     }
@@ -245,14 +255,15 @@ document.addEventListener("keypress", (e = Event) => {
 
 function updateGameArea() {
     gameArea.clear();
+    jLine.update();
     block.update();
     block2.update();
     block3.update();
     block4.update();
+    //clock.update();
     visibleScore.update();
     // visibleMiss.update();
     visibleDebug.update();
-    jLine.update();
 }
 
 gameStart();
