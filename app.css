@@ -143,7 +143,13 @@ h1 {
     height: 629px;
 }
 
-.thumbnail-img.active {
+#level1-thumb-img.active {
+    display: block;
+    width: 663.44px;
+    height: 629px;
+}
+
+#level2-thumb-img.active {
     display: block;
     width: 663.44px;
     height: 629px;
