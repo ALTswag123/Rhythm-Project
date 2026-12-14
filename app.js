@@ -1,13 +1,22 @@
 //I'm javascripting
 
-function levelBClick(id, imgId) {
+function levelBClick(id, imgId, playId) {
     const button = document.getElementById(id);
     const thumb = document.getElementById(imgId);
+    const playBtn = document.getElementById(playId);
     if (button) {
         button.classList.toggle("active");
         thumb.classList.toggle("active");
+        playBtn.classList.toggle("active");
     }
 }
+
+// let yoinkRating = localStorage.getItem("Rating");
+// let ratingText = document.getElementById('rating-header');
+// if (yoinkRating == "S"||yoinkRating == "A"||yoinkRating == "B"||yoinkRating == "C"||yoinkRating == "D"||yoinkRating == "F"||yoinkRating == "L") {
+//     ratingText.innerHTML = "Rating: " + yoinkRating;
+// }
+
 
 // sessionStorage.setItem("diffSave", 4);
 // let raw_diffLvl = sessionStorage.getItem("diffSave");
@@ -66,6 +75,7 @@ let visibleDebug;
 let visibleTime;
 let visibleEndText;
 let time = 100;
+let rating = "N";
 
 // var blockContainer = [
 //     block,
@@ -85,7 +95,7 @@ function gameStart() {
     visibleMiss = new missDisplay(8, 56, "red");
     visibleTime = new timeDisplay(1000, 106, "lightblue");
     visibleDebug = new debugDisplay(1000, 156, "green");
-    visibleEndText = new finishDisplay(400, 500, "pink");
+    visibleEndText = new finishDisplay(100, 500, "pink");
     gameArea.start();
 }
 
@@ -116,7 +126,8 @@ function component(width, height, color, x, y) {
         ctx.fillRect(this.x, this.y, this.width, this.height);
         this.y += this.fallSpeed;
         if (this.y >= 1000){
-            this.y = -34;
+            miss += 1;
+            this.y = setBack();
             this.fallSpeed = toTopSet();
         }
     }
@@ -224,6 +235,32 @@ function timeDisplay(x, y, color) {
     }
 }
 
+function calcRating(num1, num2) {
+    this.points = num1;
+    this.oops = num2;
+    this.multOops = this.oops * 5;
+    this.rateScore = this.points - this.multOops;
+    this.grade;
+
+    if (this.rateScore >= 3500) {
+        this.grade = "S";
+    } else if (this.rateScore >= 3000) {
+        this.grade = "A";
+    } else if (this.rateScore >= 2500) {
+        this.grade = "B";
+    } else if (this.rateScore >= 2000) {
+        this.grade = "C";
+    } else if (this.rateScore >= 1500) {
+        this.grade = "D";
+    } else if (this.rateScore >= 1000) {
+        this.grade = "F";
+    } else {
+        this.grade = "L";
+    }
+
+    return this.grade;
+}
+
 function finishDisplay(x, y, color) {
     this.x = x;
     this.y = y;
@@ -232,7 +269,7 @@ function finishDisplay(x, y, color) {
         ctx = gameArea.context;
         ctx.font = "104px Arial solid";
         ctx.strokeStyle = color;
-        ctx.strokeText("Time's Up!", this.x, this.y);
+        ctx.strokeText("Time's Up! Score: " + rating, this.x, this.y);
     }
 }
 
@@ -274,6 +311,7 @@ function updateGameArea() {
         visibleTime.update();
         visibleDebug.update();
     } else {
+        rating = calcRating(score, miss);
         visibleEndText.update();
     }
 }

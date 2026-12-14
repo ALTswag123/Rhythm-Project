@@ -32,6 +32,15 @@ h1 {
     font-family: "Jersey 25", sans-serif;
 }
 
+#credits-main h2 {
+    font-size: 72px;
+    color: white;
+    font-family: "Jersey 25", sans-serif;
+    justify-self: flex-start;
+    align-self: flex-start;
+    margin-top: -32px;
+}
+
 .gen-main .button {
     display: flex;
     width: 508px;
@@ -171,6 +180,25 @@ h1 {
 }
 
 #play-button {
+    display: none;
+    color: black;
+    font-size: 64px;
+}
+
+#level2-play-button {
+    display: none;
+    color: black;
+    font-size: 64px;
+}
+
+#play-button.active {
+    display: block;
+    color: black;
+    font-size: 64px;
+}
+
+#level2-play-button.active {
+    display: block;
     color: black;
     font-size: 64px;
 }
@@ -261,8 +289,14 @@ canvas {
     margin-top: 0.5rem;
 }
 
-#gt-body {
+.gt-body {
     display: flex;
     justify-content: center;
     align-items: center;
+}
+
+#play-back {
+    display: none;
+    justify-self: flex-start;
+    order: -1;
 }
