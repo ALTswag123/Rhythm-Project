@@ -1,6 +1,9 @@
 let diffLvl = 4;
 let pre_maxSpeedInc = 5;
 
+sessionStorage.setItem("diffSave", diffLvl);
+sessionStorage.setItem("maxspeedSave", pre_maxSpeedInc);
+
 function diffClick() {
     const button = document.getElementById('diffText');
     if (button) {
@@ -74,7 +77,7 @@ function gameStart() {
     visibleScore = new scoreDisplay(1000, 56, "white");
     visibleMiss = new missDisplay(8, 56, "red");
     visibleTime = new timeDisplay(1000, 106, "lightblue");
-    visibleDebug = new debugDisplay(1000, 156, "green");
+    // visibleDebug = new debugDisplay(1000, 156, "green");
     visibleEndText = new finishDisplay(50, 500, "pink");
     gameArea.start();
 }
@@ -295,10 +298,11 @@ function updateGameArea() {
         visibleScore.update();
         visibleMiss.update();
         visibleTime.update();
-        visibleDebug.update();
+        // visibleDebug.update();
     } else {
         rating = calcRating(score, miss);
         visibleEndText.update();
+        window.alert("There's no back button yet so just press the previous page button. Also your rating won't save yet 3:");
     }
 }
 
