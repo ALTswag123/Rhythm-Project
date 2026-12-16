@@ -304,6 +304,8 @@ document.addEventListener("keypress", (e = Event) => {
     }
 })
 
+let textdisplayed = false;
+
 function updateGameArea() {
     if (time > -1) {
         gameArea.clear();
@@ -320,7 +322,11 @@ function updateGameArea() {
     } else {
         rating = calcRating(score, miss);
         visibleEndText.update();
-        window.alert("There's no back button yet so just press the previous page button. Also your rating won't save yet 3:");
+
+        if (textdisplayed == false) {
+            window.alert("There's no back button yet so just press the previous page button. Also your rating won't save yet 3:");
+            textdisplayed = true;
+        }
     }
 }
 
